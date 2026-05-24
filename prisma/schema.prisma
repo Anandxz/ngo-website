@@ -1,0 +1,202 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model AdminUser {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String   @unique
+  password  String
+  role      String   @default("admin")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model BoardMember {
+  id            String   @id @default(cuid())
+  name          String
+  slug          String   @unique
+  designation   String
+  bio           String   @db.Text
+  imageUrl      String?
+  imagePublicId String?
+  facebookUrl   String?
+  twitterUrl    String?
+  linkedinUrl   String?
+  order         Int      @default(0)
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Partner {
+  id           String   @id @default(cuid())
+  name         String
+  slug         String   @unique
+  category     String
+  logoUrl      String?
+  logoPublicId String?
+  websiteUrl   String?
+  order        Int      @default(0)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Donor {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  category  String
+  order     Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model CaseStudy {
+  id                    String   @id @default(cuid())
+  title                 String
+  slug                  String   @unique
+  excerpt               String?  @db.Text
+  content               String   @db.Text
+  featuredImageUrl      String?
+  featuredImagePublicId String?
+  bannerImageUrl        String?
+  bannerImagePublicId   String?
+  category              String?
+  personName            String?
+  location              String?
+  order                 Int      @default(0)
+  active                Boolean  @default(true)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+model NewsClip {
+  id            String    @id @default(cuid())
+  title         String?
+  slug          String    @unique
+  imageUrl      String
+  imagePublicId String?
+  caption       String?
+  newspaperName String?
+  publishedDate DateTime?
+  order         Int       @default(0)
+  active        Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Project {
+  id                  String   @id @default(cuid())
+  title               String
+  slug                String   @unique
+  funder              String?
+  donor               String?
+  location            String?
+  outreach            String?
+  summary             String?  @db.Text
+  brief               String?  @db.Text
+  content             String?  @db.Text
+  bannerImageUrl      String?
+  bannerImagePublicId String?
+  imageUrl            String?
+  imagePublicId       String?
+  category            String?
+  status              String   @default("current")
+  order               Int      @default(0)
+  active              Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model AnnualReport {
+  id                 String   @id @default(cuid())
+  title              String
+  slug               String   @unique
+  yearLabel          String
+  pdfUrl             String
+  pdfPublicId        String?
+  coverImageUrl      String?
+  coverImagePublicId String?
+  order              Int      @default(0)
+  active             Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model OrganisationFinancialReport {
+  id                         String   @id @default(cuid())
+  yearLabel                  String
+  slug                       String   @unique
+  receiptsPaymentsUrl        String?
+  receiptsPaymentsPublicId   String?
+  incomeExpenditureUrl       String?
+  incomeExpenditurePublicId  String?
+  balanceSheetUrl            String?
+  balanceSheetPublicId       String?
+  itReturnUrl                String?
+  itReturnPublicId           String?
+  order                      Int      @default(0)
+  active                     Boolean  @default(true)
+  createdAt                  DateTime @default(now())
+  updatedAt                  DateTime @updatedAt
+}
+
+model GalleryTopic {
+  id        String         @id @default(cuid())
+  title     String
+  slug      String         @unique
+  order     Int            @default(0)
+  active    Boolean        @default(true)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  images    GalleryImage[]
+}
+
+model GalleryImage {
+  id            String       @id @default(cuid())
+  topicId       String
+  imageUrl      String
+  imagePublicId String?
+  altText       String?
+  caption       String?
+  order         Int          @default(0)
+  active        Boolean      @default(true)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  topic         GalleryTopic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+}
+
+model HomepageHeroSlide {
+  id            String   @id @default(cuid())
+  slot          String   @unique @default(cuid())
+  title         String
+  altText       String
+  imageUrl      String?
+  imagePublicId String?
+  order         Int      @default(0)
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model HomepageMedia {
+  id            String   @id @default(cuid())
+  slot          String   @unique
+  label         String
+  imageUrl      String?
+  imagePublicId String?
+  altText       String?
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
