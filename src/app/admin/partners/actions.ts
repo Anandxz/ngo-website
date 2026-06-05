@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { partnerCategories } from "@/data/partnerCategories";
+import { requireAdminSession } from "@/lib/adminAuth";
 import {
   createPartner,
   deletePartner,
@@ -33,9 +34,13 @@ function readOptionalUrl(formData: FormData, field: string) {
     return undefined;
   }
   try {
-    return new URL(value.trim()).toString();
+    const url = new URL(value.trim());
+    if (url.protocol !== "https:" && url.protocol !== "http:") {
+      throw new Error();
+    }
+    return url.toString();
   } catch {
-    throw new Error(`${field} must be a valid URL`);
+    throw new Error(`${field} must be a valid HTTP or HTTPS URL`);
   }
 }
 
@@ -72,12 +77,14 @@ function revalidatePartnerRoutes() {
 }
 
 export async function createPartnerAction(formData: FormData) {
+  await requireAdminSession();
   await createPartner(await readPartnerInput(formData));
   revalidatePartnerRoutes();
   redirect("/admin/partners?status=created");
 }
 
 export async function updatePartnerAction(id: string, formData: FormData) {
+  await requireAdminSession();
   const existing = await getPartnerById(id);
   const hasNewLogo = Boolean(getOptionalFile(formData, "logo"));
   await updatePartner(id, await readPartnerInput(formData, existing ?? undefined));
@@ -89,6 +96,7 @@ export async function updatePartnerAction(id: string, formData: FormData) {
 }
 
 export async function deletePartnerAction(formData: FormData) {
+  await requireAdminSession();
   const id = readRequiredString(formData, "id");
   const existing = await getPartnerById(id);
   await deletePartner(id);

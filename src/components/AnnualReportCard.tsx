@@ -16,7 +16,7 @@ export function AnnualReportCard({ report }: AnnualReportCardProps) {
       target="_blank"
       rel="noreferrer"
       className="group flex flex-col items-center rounded-[30px] border border-[#e0e7e0] bg-white p-[22px] text-center shadow-[0_22px_58px_rgba(19,35,38,0.08)] transition duration-300 hover:-translate-y-[6px] hover:shadow-[0_30px_72px_rgba(19,35,38,0.14)]"
-      aria-label={`Open ${report.title} ${report.yearLabel} PDF`}
+      aria-label={`View ${report.title} ${report.yearLabel} PDF`}
     >
       <div className="flex h-[250px] w-[210px] items-center justify-center rounded-[20px] bg-[#fbf7ec]">
         {hasUsableCover ? (
@@ -33,7 +33,7 @@ export function AnnualReportCard({ report }: AnnualReportCardProps) {
         ) : (
           <div className="flex h-[238px] w-[185px] flex-col items-center justify-center rounded-[18px] border border-[#d6d6d6] bg-[#f7f7f1] px-[18px] text-[#2f706d]">
             <FileText className="h-[42px] w-[42px]" aria-hidden="true" />
-            <span className="mt-[14px] font-serifDisplay text-[16px] font-[900] leading-[1.25]">Annual Report PDF</span>
+            <span className="mt-[14px] font-serifDisplay text-[16px] font-[900] leading-[1.25]">Annual Report</span>
           </div>
         )}
       </div>
@@ -43,7 +43,7 @@ export function AnnualReportCard({ report }: AnnualReportCardProps) {
       <h2 className="mt-[12px] font-serifDisplay text-[20px] font-[800] leading-[1.3] text-[#123f3d] transition group-hover:text-[#2f706d]">
         {report.title}
       </h2>
-      <span className="mt-[14px] font-body text-[13px] font-[800] text-[#2f706d]">Open PDF →</span>
+      <span className="mt-[14px] font-body text-[13px] font-[800] text-[#2f706d]">View PDF</span>
     </a>
   );
 }

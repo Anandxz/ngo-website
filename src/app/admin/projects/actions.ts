@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
+import { requireAdminSession } from "@/lib/adminAuth";
 import { deleteCloudinaryAsset, getOptionalFile, uploadImageToCloudinary } from "@/lib/cloudinary";
 import {
   createProject,
@@ -89,6 +90,7 @@ function revalidateProjectRoutes(slug?: string, oldSlug?: string | null) {
 }
 
 export async function createProjectAction(formData: FormData) {
+  await requireAdminSession();
   const input = await readProjectInput(formData);
   await createProject(input);
   revalidateProjectRoutes(input.slug);
@@ -96,6 +98,7 @@ export async function createProjectAction(formData: FormData) {
 }
 
 export async function updateProjectAction(id: string, formData: FormData) {
+  await requireAdminSession();
   const existing = await getProjectById(id);
   const hasNewBannerImage = Boolean(getOptionalFile(formData, "bannerImage"));
   const input = await readProjectInput(formData, existing ?? undefined);
@@ -108,6 +111,7 @@ export async function updateProjectAction(id: string, formData: FormData) {
 }
 
 export async function deleteProjectAction(formData: FormData) {
+  await requireAdminSession();
   const id = readRequiredString(formData, "id");
   const existing = await getProjectById(id);
   await deleteProject(id);

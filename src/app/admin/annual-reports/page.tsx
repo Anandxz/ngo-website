@@ -25,7 +25,7 @@ export default async function AdminAnnualReportsPage({ searchParams }: AdminAnnu
           <div>
             <h1 className="font-serifDisplay text-[30px] font-[900] text-[#24485d]">Annual Reports</h1>
             <p className="mt-[5px] font-body text-[13px] font-[700] text-[#4d5d63]">
-              TODO: Add admin authentication before production.
+              Manage published content for this section.
             </p>
           </div>
           <Link href="/admin/annual-reports/new" className="rounded-[4px] bg-[#4d8783] px-[18px] py-[10px] font-serifDisplay text-[14px] font-[900] text-white">
@@ -62,7 +62,7 @@ export default async function AdminAnnualReportsPage({ searchParams }: AdminAnnu
                   <td className="px-[14px] py-[12px]">{report.yearLabel}</td>
                   <td className="px-[14px] py-[12px]">
                     <a href={report.pdfUrl} target="_blank" rel="noreferrer" className="text-[#0066b3]">
-                      Open PDF
+                      View PDF
                     </a>
                   </td>
                   <td className="px-[14px] py-[12px]">{report.order}</td>

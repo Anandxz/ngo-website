@@ -1,6 +1,7 @@
+"use client";
+
 import Image from "next/image";
-import { MapPin } from "lucide-react";
-import { SectionHeader } from "@/components/SectionHeader";
+import { Fragment, useState } from "react";
 
 interface District {
   id: string;
@@ -27,27 +28,18 @@ interface OurReachSectionProps {
 const reachStates: ReachState[] = [
   {
     id: "bihar",
-    name: "Bihar",
+    name: "Gonda",
     mapSrc: "/images/bihar-map.png",
-    mapAlt: "Bihar district reach map",
-    placeholder: "Bihar Map",
+    mapAlt: "Gonda district reach map",
+    placeholder: "Gonda Map",
     mapClassName: "w-full max-w-[480px]",
     districts: [
       { id: "patna", name: "Patna (HO)" },
       { id: "muzaffarpur", name: "Muzaffarpur" },
-      { id: "gaya", name: "Gaya" },
-      { id: "vaishali", name: "Vaishali" },
-      { id: "jamui", name: "Jamui" },
-      { id: "sheikhpura", name: "Sheikhpura" },
-      { id: "samastipur", name: "Samastipur" },
-      { id: "munger", name: "Munger" },
-      { id: "supaul", name: "Supaul" },
-      { id: "madhubani", name: "Madhubani" },
-      { id: "darbhanga", name: "Darbhanga" },
       { id: "purnia", name: "Purnia", highlight: true }
     ]
   },
-  {
+ /* {
     id: "jharkhand",
     name: "Jharkhand",
     mapSrc: "/images/jharkhand-map.png",
@@ -62,25 +54,25 @@ const reachStates: ReachState[] = [
       { id: "palamu", name: "Palamu" },
       { id: "saraikela", name: "Saraikela" }
     ]
-  }
+  } */
 ];
 
 function MapImage({ state }: { state: ReachState }) {
-  const shouldUsePlaceholder = !state.mapSrc || state.mapSrc.startsWith("/images/");
+  const [failed, setFailed] = useState(false);
 
   return (
     <div className={state.mapClassName}>
-      {!shouldUsePlaceholder ? (
+      {!failed ? (
         <Image
           src={state.mapSrc}
           alt={state.mapAlt}
           width={520}
           height={360}
           className="h-auto w-full object-contain"
-          loading="lazy"
+          onError={() => setFailed(true)}
         />
       ) : (
-        <div className="flex aspect-[4/3] w-full items-center justify-center rounded-[24px] border border-dashed border-[#8db7b3] bg-[#fbf7ec] font-serifDisplay text-[28px] font-[800] text-[#2f706d]">
+        <div className="flex aspect-[4/3] w-full items-center justify-center rounded-[4px] border border-dashed border-[#5a8f91] bg-white/45 font-serifDisplay text-[28px] font-[900] text-[#397f83]">
           {state.placeholder}
         </div>
       )}
@@ -90,10 +82,9 @@ function MapImage({ state }: { state: ReachState }) {
 
 function DistrictList({ districts }: { districts: District[] }) {
   return (
-    <ul className="grid grid-cols-2 gap-[8px] font-body text-[12px] font-[800] leading-[1.2] text-[#2f706d] sm:grid-cols-1">
+    <ul className="w-[145px] list-disc space-y-[4px] pl-[18px] font-serifDisplay text-[13px] font-[700] leading-[1.1] text-[#1d7378] marker:text-black">
       {districts.map((district) => (
-        <li key={district.id} className={`flex items-center gap-[7px] ${district.highlight ? "text-[#b54338]" : ""}`}>
-          <span className="h-[6px] w-[6px] shrink-0 rounded-full bg-[#b59a44]" aria-hidden="true" />
+        <li key={district.id} className={district.highlight ? "text-[#e70000]" : ""}>
           {district.name}
         </li>
       ))}
@@ -106,6 +97,7 @@ export function OurReachSection({
   biharMapSrc = "/images/bihar-map.png",
   jharkhandMapSrc = "/images/jharkhand-map.png"
 }: OurReachSectionProps) {
+  const [backgroundFailed, setBackgroundFailed] = useState(false);
   const states = reachStates.map((state) => {
     if (state.id === "bihar") {
       return { ...state, mapSrc: biharMapSrc };
@@ -117,45 +109,66 @@ export function OurReachSection({
 
     return state;
   });
+  const hasMultipleStates = states.length > 1;
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#eef7f4] px-[20px] py-[88px]">
-      {backgroundImageSrc && !backgroundImageSrc.startsWith("/images/") ? (
+    <section className="relative w-full overflow-hidden bg-[#dff0f7] px-[18px] pb-[44px] pt-[0px] md:min-h-[492px]">
+      {!backgroundFailed ? (
         <Image
           src={backgroundImageSrc}
           alt="Light cloudy sky background"
           fill
           sizes="100vw"
           className="object-cover object-center opacity-80"
+          onError={() => setBackgroundFailed(true)}
         />
       ) : (
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_18%,rgba(255,255,255,0.95),transparent_23%),radial-gradient(circle_at_74%_34%,rgba(255,255,255,0.85),transparent_26%),radial-gradient(circle_at_46%_70%,rgba(255,255,255,0.72),transparent_32%),linear-gradient(180deg,#d9edf2_0%,#eef8f3_55%,#dce9de_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_18%,rgba(255,255,255,0.95),transparent_23%),radial-gradient(circle_at_74%_34%,rgba(255,255,255,0.85),transparent_26%),radial-gradient(circle_at_46%_70%,rgba(255,255,255,0.72),transparent_32%),linear-gradient(180deg,#d9edf7_0%,#eef8fc_55%,#d7edf7_100%)]" />
       )}
 
       <div className="relative z-10 mx-auto w-full max-w-6xl">
-        <SectionHeader
-          eyebrow="Where we work"
-          title="Our Reach"
-          description="Field teams and community partners work across Bihar and Jharkhand through district-level programs and grassroots institutions."
-        />
+        <h2 className="text-center font-serifDisplay text-[34px] font-[900] leading-[1.05] tracking-[0.12em] text-[#397f83] md:text-[42px]">
+          Our Reach
+        </h2>
 
-        <div className="mt-[46px] grid grid-cols-1 gap-[22px] lg:grid-cols-2">
-          {states.map((state) => (
-            <article
-              key={state.id}
-              className="rounded-[34px] border border-white/70 bg-white/80 p-[22px] shadow-[0_26px_80px_rgba(19,35,38,0.12)] backdrop-blur-sm"
-            >
-              <div className="mb-[18px] flex items-center justify-between gap-[20px]">
-                <h3 className="font-serifDisplay text-[32px] font-[800] text-[#123f3d]">{state.name}</h3>
-                <span className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-[#dce9de] text-[#2f706d]">
-                  <MapPin className="h-[20px] w-[20px]" aria-hidden="true" />
-                </span>
+        <div
+          className={`mt-[14px] grid grid-cols-1 items-start gap-[30px] lg:gap-[24px] ${
+            hasMultipleStates ? "lg:grid-cols-[1fr_1px_1fr]" : "lg:grid-cols-1"
+          }`}
+        >
+          {states.map((state, index) => (
+            <Fragment key={state.id}>
+              {index > 0 ? (
+                <div className="mx-auto h-[1px] w-full border-t border-dotted border-[#397f83] lg:h-[395px] lg:w-[1px] lg:border-l lg:border-t-0" />
+              ) : null}
+
+              <div className="flex flex-col items-center">
+                <h3
+                  className={`font-serifDisplay text-[28px] font-[900] text-[#24485d] md:text-[32px] ${
+                    index === 0 ? "mb-[4px] self-center pl-[120px]" : "mb-[8px]"
+                  }`}
+                >
+                  {state.name}
+                </h3>
+                <div
+                  className={`flex w-full flex-col items-center justify-center gap-[12px] sm:items-start ${
+                    index === 0 ? "sm:flex-row" : "sm:flex-row-reverse"
+                  }`}
+                >
+                  {index === 0 ? (
+                    <>
+                      <DistrictList districts={state.districts} />
+                      <MapImage state={state} />
+                    </>
+                  ) : (
+                    <>
+                      <MapImage state={state} />
+                      <DistrictList districts={state.districts} />
+                    </>
+                  )}
+                </div>
               </div>
-              <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-[150px_1fr] sm:items-start">
-                <DistrictList districts={state.districts} />
-                <MapImage state={state} />
-              </div>
-            </article>
+            </Fragment>
           ))}
         </div>
       </div>

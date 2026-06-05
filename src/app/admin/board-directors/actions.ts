@@ -11,6 +11,7 @@ import {
   updateBoardMember,
   type BoardMemberFormInput
 } from "@/lib/boardMembers";
+import { requireAdminSession } from "@/lib/adminAuth";
 import { deleteCloudinaryAsset, getOptionalFile, uploadImageToCloudinary } from "@/lib/cloudinary";
 
 function readRequiredString(formData: FormData, field: string) {
@@ -31,9 +32,13 @@ function readOptionalUrl(formData: FormData, field: string) {
   }
 
   try {
-    return new URL(value.trim()).toString();
+    const url = new URL(value.trim());
+    if (url.protocol !== "https:" && url.protocol !== "http:") {
+      throw new Error();
+    }
+    return url.toString();
   } catch {
-    throw new Error(`${field} must be a valid URL`);
+    throw new Error(`${field} must be a valid HTTP or HTTPS URL`);
   }
 }
 
@@ -78,12 +83,14 @@ function revalidateBoardMemberRoutes() {
 }
 
 export async function createBoardMemberAction(formData: FormData) {
+  await requireAdminSession();
   await createBoardMember(await readBoardMemberInput(formData));
   revalidateBoardMemberRoutes();
   redirect("/admin/board-directors?status=created");
 }
 
 export async function updateBoardMemberAction(id: string, formData: FormData) {
+  await requireAdminSession();
   const existing = await getBoardMemberById(id);
   const hasNewImage = Boolean(getOptionalFile(formData, "image"));
   await updateBoardMember(id, await readBoardMemberInput(formData, existing ?? undefined));
@@ -95,6 +102,7 @@ export async function updateBoardMemberAction(id: string, formData: FormData) {
 }
 
 export async function deleteBoardMemberAction(formData: FormData) {
+  await requireAdminSession();
   const id = readRequiredString(formData, "id");
   const existing = await getBoardMemberById(id);
   await deleteBoardMember(id);

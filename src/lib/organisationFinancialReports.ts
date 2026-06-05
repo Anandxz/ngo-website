@@ -9,13 +9,13 @@ export interface OrganisationFinancialReportFormInput {
   yearLabel: string;
   slug: string;
   receiptsPaymentsUrl?: string;
-  receiptsPaymentsPublicId?: string;
+  receiptsPaymentsPublicId?: string | null;
   incomeExpenditureUrl?: string;
-  incomeExpenditurePublicId?: string;
+  incomeExpenditurePublicId?: string | null;
   balanceSheetUrl?: string;
-  balanceSheetPublicId?: string;
+  balanceSheetPublicId?: string | null;
   itReturnUrl?: string;
-  itReturnPublicId?: string;
+  itReturnPublicId?: string | null;
   order: number;
   active: boolean;
 }

@@ -52,13 +52,14 @@ export function OrganisationFinancialStatusContent({ reports }: OrganisationFina
                 <span>
                   {links.map((link, index) => (
                     <span key={link.label}>
+                      <span className="text-[#263936]">{link.label}: </span>
                       <a
                         href={link.href ?? "#"}
                         target="_blank"
                         rel="noreferrer"
                         className="text-[#0066c7] transition hover:text-[#b59a44] hover:underline"
                       >
-                        {link.label}
+                        View PDF
                       </a>
                       {index < links.length - 1 ? <span className="text-[#80908b]"> - </span> : null}
                     </span>

@@ -2,9 +2,22 @@ import { InnerPageLayout } from "@/components/InnerPageLayout";
 import { aboutSidebarItems } from "@/data/aboutSidebar";
 
 const aboutParagraphs: string[] = [
-  "Integrated Development Foundation (IDF) is a social development organisation working tirelessly to raise aspirations and improve quality of life for excluded rural populations and communities across Bihar & Jharkhand. Founded in 1993 by a band of seasoned social development professionals, IDF has travelled a long way through diverse strategies to strenuously take forward its mission in real spirit implementing various community-based projects at grass-root level. It has been pioneer in community level process and capacity enhancement.",
-  "The organisation envisions to build an egalitarian society in which all community members can realize their right to a life of quality and dignity. It has Mission to ensure better health, security, and well-being for the poorest and most deprived members of rural communities. Our long-term goal is to develop project models that are sustainable and can be replicated by government agencies state-wide and IDF has created landmark by a major health education initiative on kala azar (Visceral Leishmaniasis) for the government of Bihar. It has implemented the flagship intervention of educating adolescent girls on Menstrual Health Management, facilitated Clean water and sanitation to large number of rural families, facilitated Socio-emotional resilience for girls and ensured Child-Centred community development in villages.",
-  "The organisation is guided by three operating principles: building local capacity, strengthening community institutions, creating sustainable rural development through convergence and leveraging resources. IDF enjoys the privilege of getting support by UN agencies, National and International funders, Leading Corporate houses under CSR and state governments. IDF is also the lead member of several state and regional NGO networks."
+  "Empowise Development Trust is a non-profit organization working to create sustainable opportunities for rural communities. We believe that lasting development begins when people have access to knowledge, skills, resources, and equal opportunities.Our work focuses on strengthening livelihoods, supporting agriculture and rural development, promoting education and skill-building, improving health and well-being, and encouraging environmental sustainability. Through community-led initiatives, we aim to empower individuals, families, and local institutions to build a better future.We work with farmers, women, youth, and underserved communities to help them become more self-reliant and resilient. By combining local knowledge with practical solutions, we strive to create meaningful and long-term impact.At Empowise Development Trust, we are committed to inclusion, dignity, transparency, and community participation. Our efforts are guided by the belief that every person deserves the opportunity to grow, contribute, and thrive.",
+  "Our Vision:",
+  "To build empowered, inclusive, and sustainable communities where every individual has the opportunity to live with dignity, security, and purpose",
+  "Our Mission:",
+  "   1. Promote sustainable livelihoods and rural development.",
+  "   2. Strengthen agriculture and allied sectors through knowledge and innovation",
+  "   3. Support education, skill development, and capacity building.",
+  "   4. Improve access to health, nutrition, and community well-being.",
+  "   5. Encourage environmental conservation and climate-resilient practices.",
+  "   6. Empower women, youth, and marginalized communities through collective action",
+  "Our Values",
+  "   1. Community First - We believe that communities are at the center of sustainable change.",
+  "   2. Integrity - We work with honesty, accountability, and transparency in all our actions.",
+  "   3. Inclusion - We respect and serve people without discrimination of caste, religion, gender, or background.",
+  "   4. Empowerment - We focus on building people's capacities so they can create opportunities for themselves and their families.Sustainability.",
+
 ];
 
 export default function AboutPage() {

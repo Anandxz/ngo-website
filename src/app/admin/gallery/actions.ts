@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
+import { requireAdminSession } from "@/lib/adminAuth";
 import { deleteCloudinaryAsset, getOptionalFile, uploadImageToCloudinary } from "@/lib/cloudinary";
 import {
   createGalleryImage,
@@ -78,18 +79,21 @@ function revalidateGalleryRoutes() {
 }
 
 export async function createGalleryTopicAction(formData: FormData) {
+  await requireAdminSession();
   const topic = await createGalleryTopic(readTopicInput(formData));
   revalidateGalleryRoutes();
   redirect(`/admin/gallery/${topic.id}/edit?status=created`);
 }
 
 export async function updateGalleryTopicAction(id: string, formData: FormData) {
+  await requireAdminSession();
   await updateGalleryTopic(id, readTopicInput(formData));
   revalidateGalleryRoutes();
   redirect("/admin/gallery?status=updated");
 }
 
 export async function deleteGalleryTopicAction(formData: FormData) {
+  await requireAdminSession();
   const id = readRequiredString(formData, "id");
   const existing = await getGalleryTopicById(id);
   await deleteGalleryTopic(id);
@@ -99,6 +103,7 @@ export async function deleteGalleryTopicAction(formData: FormData) {
 }
 
 export async function createGalleryImageAction(formData: FormData) {
+  await requireAdminSession();
   const input = await readImageInput(formData);
   await createGalleryImage(input);
   revalidateGalleryRoutes();
@@ -106,6 +111,7 @@ export async function createGalleryImageAction(formData: FormData) {
 }
 
 export async function updateGalleryImageAction(id: string, formData: FormData) {
+  await requireAdminSession();
   const existing = await getGalleryImageById(id);
   const hasNewImage = Boolean(getOptionalFile(formData, "image"));
   const input = await readImageInput(formData, existing ?? undefined);
@@ -118,6 +124,7 @@ export async function updateGalleryImageAction(id: string, formData: FormData) {
 }
 
 export async function deleteGalleryImageAction(formData: FormData) {
+  await requireAdminSession();
   const id = readRequiredString(formData, "id");
   const topicId = readRequiredString(formData, "topicId");
   const existing = await getGalleryImageById(id);

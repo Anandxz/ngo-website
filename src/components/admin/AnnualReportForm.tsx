@@ -12,7 +12,6 @@ export interface AnnualReportFormValues {
   slug: string;
   yearLabel: string;
   pdfUrl: string;
-  pdfPublicId: string;
   coverImageUrl: string;
   coverImagePublicId: string;
   order: number;
@@ -30,7 +29,6 @@ const emptyValues: AnnualReportFormValues = {
   slug: "",
   yearLabel: "",
   pdfUrl: "",
-  pdfPublicId: "",
   coverImageUrl: "",
   coverImagePublicId: "",
   order: 0,
@@ -102,24 +100,25 @@ export function AnnualReportForm({ action, initialValues, submitLabel }: AnnualR
       </label>
 
       <p className="font-body text-[12px] font-[700] text-[#4d5d63]">
-        Upload the annual report PDF here. The app stores it in Cloudinary automatically; do not paste Cloudinary URLs manually.
+        Upload the PDF to Google Drive, set access to Anyone with the link can view, then paste the link here.
       </p>
 
       <div className="grid grid-cols-1 gap-[16px] md:grid-cols-2">
         <label className={labelClass}>
-          Upload PDF
+          PDF Link
           <input
-            name="pdfFile"
-            type="file"
-            accept="application/pdf"
-            required={!values.pdfUrl}
-            className="rounded-[4px] border border-[#bfcaca] px-[12px] py-[9px] font-body text-[14px] font-[700] text-black"
+            name="pdfUrl"
+            type="url"
+            required
+            defaultValue={values.pdfUrl}
+            placeholder="https://drive.google.com/file/d/..."
+            className={inputClass}
           />
         </label>
         {values.pdfUrl ? (
           <div className="flex items-end">
             <a href={values.pdfUrl} target="_blank" rel="noreferrer" className="font-serifDisplay text-[14px] font-[900] text-[#0066b3] hover:underline">
-              Open current PDF
+              View current PDF
             </a>
           </div>
         ) : null}

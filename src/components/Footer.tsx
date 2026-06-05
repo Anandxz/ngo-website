@@ -22,14 +22,6 @@ interface ContactRow {
   icon: "address" | "mobile" | "phone" | "email";
 }
 
-interface SocialLink {
-  id: string;
-  label: string;
-  href: string;
-  className: string;
-  shortLabel: string;
-}
-
 type AccreditationLogoKey = "guidestar" | "credibility" | "darpan";
 
 const accreditationLogos: AccreditationLogo[] = [
@@ -44,8 +36,8 @@ const footerLinks: FooterLink[] = [
   { id: "board", label: "Board of Directors", href: "/about/board-of-directors" },
   { id: "projects", label: "Projects", href: "/projects" },
   { id: "partners", label: "Our Partners", href: "/stakeholders/partners" },
-  { id: "reports", label: "Annual Reports", href: "/reports/annual-reports" },
   { id: "gallery", label: "Gallery", href: "/gallery/pictures" }
+  // MVP hidden: restore Annual Reports when public PDF links are real.
 ];
 
 const contactRows: ContactRow[] = [
@@ -57,18 +49,7 @@ const contactRows: ContactRow[] = [
   { id: "email", icon: "email", text: "dshakdi138@gmail.com", href: "mailto:dshakdi138@gmail.com" }
 ];
 
-const policyLinks: FooterLink[] = [
-  { id: "privacy", label: "Privacy Policy", href: "#" },
-  { id: "payment", label: "Payment Terms & Condition", href: "#" },
-  { id: "refund", label: "Refund Policy", href: "#" }
-];
-
-const socialLinks: SocialLink[] = [
-  { id: "facebook", label: "Facebook", href: "#", className: "bg-[#f5f7ff] text-[#4267b2]", shortLabel: "f" },
-  { id: "twitter", label: "Twitter", href: "#", className: "bg-[#1da1f2] text-white", shortLabel: "t" },
-  { id: "linkedin", label: "LinkedIn", href: "#", className: "bg-[#0a66c2] text-white", shortLabel: "in" },
-  { id: "youtube", label: "YouTube", href: "#", className: "bg-[#ff0000] text-white", shortLabel: "yt" }
-];
+// MVP hidden: restore policy and social links when real URLs are ready.
 
 const iconByContactType = {
   address: Building2,
@@ -181,24 +162,6 @@ export function Footer({ accreditationLogoSrcs = {} }: FooterProps) {
         <div className="mt-[26px] flex flex-col items-center justify-between gap-[18px] border-t border-white/10 pt-[20px] font-body text-[12px] font-[700] text-white/68 md:flex-row">
           <div className="flex flex-wrap items-center justify-center gap-x-[14px] gap-y-[8px]">
             <span>© EDT - 2026</span>
-            {policyLinks.map((link) => (
-              <Link key={link.id} href={link.href} className="border-l border-white/20 pl-[14px] transition hover:text-[#f0d991]">
-                {link.label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-[11px]">
-            {socialLinks.map((link) => (
-              <Link
-                key={link.id}
-                href={link.href}
-                aria-label={link.label}
-                className={`flex h-[24px] min-w-[24px] items-center justify-center rounded-full px-[5px] font-body text-[11px] font-[900] leading-none transition hover:-translate-y-[2px] ${link.className}`}
-              >
-                {link.shortLabel}
-              </Link>
-            ))}
           </div>
         </div>
       </div>

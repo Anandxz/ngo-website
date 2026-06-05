@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
+import { requireAdminSession } from "@/lib/adminAuth";
 import { deleteCloudinaryAsset, getOptionalFile, uploadImageToCloudinary } from "@/lib/cloudinary";
 import { createNewsClip, deleteNewsClip, getNewsClipById, slugify, updateNewsClip, type NewsClipFormInput } from "@/lib/newsClips";
 
@@ -69,12 +70,14 @@ function revalidateNewsClipRoutes() {
 }
 
 export async function createNewsClipAction(formData: FormData) {
+  await requireAdminSession();
   await createNewsClip(await readNewsClipInput(formData));
   revalidateNewsClipRoutes();
   redirect("/admin/news-clips?status=created");
 }
 
 export async function updateNewsClipAction(id: string, formData: FormData) {
+  await requireAdminSession();
   const existing = await getNewsClipById(id);
   const hasNewImage = Boolean(getOptionalFile(formData, "image"));
   await updateNewsClip(id, await readNewsClipInput(formData, existing ?? undefined));
@@ -86,6 +89,7 @@ export async function updateNewsClipAction(id: string, formData: FormData) {
 }
 
 export async function deleteNewsClipAction(formData: FormData) {
+  await requireAdminSession();
   const id = readRequiredString(formData, "id");
   const existing = await getNewsClipById(id);
   await deleteNewsClip(id);

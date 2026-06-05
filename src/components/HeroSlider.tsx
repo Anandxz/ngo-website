@@ -95,12 +95,7 @@ export function HeroSlider({ slides = fallbackHeroSlides }: HeroSliderProps) {
             >
               Explore Our Work
             </Link>
-            <Link
-              href="#"
-              className="rounded-full border border-white/28 bg-white/10 px-[24px] py-[13px] font-body text-[14px] font-[800] text-white backdrop-blur-md transition hover:-translate-y-[2px] hover:bg-white/18"
-            >
-              Support Our Mission
-            </Link>
+            {/* MVP hidden: restore Support Our Mission when a donation or contact target is ready. */}
           </div>
         </div>
       </div>

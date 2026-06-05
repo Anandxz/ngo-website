@@ -10,13 +10,9 @@ export interface OrganisationFinancialReportFormValues {
   yearLabel: string;
   slug: string;
   receiptsPaymentsUrl: string;
-  receiptsPaymentsPublicId: string;
   incomeExpenditureUrl: string;
-  incomeExpenditurePublicId: string;
   balanceSheetUrl: string;
-  balanceSheetPublicId: string;
   itReturnUrl: string;
-  itReturnPublicId: string;
   order: number;
   active: boolean;
 }
@@ -31,13 +27,9 @@ const emptyValues: OrganisationFinancialReportFormValues = {
   yearLabel: "",
   slug: "",
   receiptsPaymentsUrl: "",
-  receiptsPaymentsPublicId: "",
   incomeExpenditureUrl: "",
-  incomeExpenditurePublicId: "",
   balanceSheetUrl: "",
-  balanceSheetPublicId: "",
   itReturnUrl: "",
-  itReturnPublicId: "",
   order: 0,
   active: true
 };
@@ -54,35 +46,23 @@ export function OrganisationFinancialReportForm({ action, initialValues, submitL
   const uploadFields = [
     {
       label: "Receipts and Payments PDF",
-      fileName: "receiptsPaymentsFile",
       urlName: "receiptsPaymentsUrl",
-      publicIdName: "receiptsPaymentsPublicId",
-      urlValue: values.receiptsPaymentsUrl,
-      publicIdValue: values.receiptsPaymentsPublicId
+      urlValue: values.receiptsPaymentsUrl
     },
     {
       label: "Income and Expenditure PDF",
-      fileName: "incomeExpenditureFile",
       urlName: "incomeExpenditureUrl",
-      publicIdName: "incomeExpenditurePublicId",
-      urlValue: values.incomeExpenditureUrl,
-      publicIdValue: values.incomeExpenditurePublicId
+      urlValue: values.incomeExpenditureUrl
     },
     {
       label: "Balance Sheet PDF",
-      fileName: "balanceSheetFile",
       urlName: "balanceSheetUrl",
-      publicIdName: "balanceSheetPublicId",
-      urlValue: values.balanceSheetUrl,
-      publicIdValue: values.balanceSheetPublicId
+      urlValue: values.balanceSheetUrl
     },
     {
       label: "IT Return PDF",
-      fileName: "itReturnFile",
       urlName: "itReturnUrl",
-      publicIdName: "itReturnPublicId",
-      urlValue: values.itReturnUrl,
-      publicIdValue: values.itReturnPublicId
+      urlValue: values.itReturnUrl
     }
   ];
 
@@ -122,32 +102,23 @@ export function OrganisationFinancialReportForm({ action, initialValues, submitL
       </div>
 
       <p className="font-body text-[12px] font-[700] text-[#4d5d63]">
-        Upload PDFs to Cloudinary as raw files. URL fields remain editable for existing PDFs or fallback links.
+        Upload the PDF to Google Drive, set access to Anyone with the link can view, then paste the link here.
       </p>
 
       <div className="grid grid-cols-1 gap-[22px]">
         {uploadFields.map((field) => (
-          <fieldset key={field.fileName} className="grid gap-[12px] rounded-[5px] border border-[#d9d9d9] p-[14px]">
+          <fieldset key={field.urlName} className="grid gap-[12px] rounded-[5px] border border-[#d9d9d9] p-[14px]">
             <legend className="px-[6px] font-serifDisplay text-[15px] font-[900] text-[#24485d]">{field.label}</legend>
             <label className={labelClass}>
-              Upload PDF
+              PDF Link
               <input
-                name={field.fileName}
-                type="file"
-                accept="application/pdf"
-                className="rounded-[4px] border border-[#bfcaca] px-[12px] py-[9px] font-body text-[14px] font-[700] text-black"
+                name={field.urlName}
+                type="url"
+                defaultValue={field.urlValue}
+                placeholder="https://drive.google.com/file/d/..."
+                className={inputClass}
               />
             </label>
-            <div className="grid grid-cols-1 gap-[16px] md:grid-cols-2">
-              <label className={labelClass}>
-                PDF URL
-                <input name={field.urlName} defaultValue={field.urlValue} className={inputClass} />
-              </label>
-              <label className={labelClass}>
-                PDF Public ID
-                <input name={field.publicIdName} defaultValue={field.publicIdValue} className={inputClass} />
-              </label>
-            </div>
           </fieldset>
         ))}
       </div>

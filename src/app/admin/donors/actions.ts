@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { donorCategories } from "@/data/donorCategories";
+import { requireAdminSession } from "@/lib/adminAuth";
 import { createDonor, deleteDonor, slugify, updateDonor, type DonorFormInput } from "@/lib/donors";
 
 function readRequiredString(formData: FormData, field: string) {
@@ -41,18 +42,21 @@ function revalidateDonorRoutes() {
 }
 
 export async function createDonorAction(formData: FormData) {
+  await requireAdminSession();
   await createDonor(readDonorInput(formData));
   revalidateDonorRoutes();
   redirect("/admin/donors?status=created");
 }
 
 export async function updateDonorAction(id: string, formData: FormData) {
+  await requireAdminSession();
   await updateDonor(id, readDonorInput(formData));
   revalidateDonorRoutes();
   redirect("/admin/donors?status=updated");
 }
 
 export async function deleteDonorAction(formData: FormData) {
+  await requireAdminSession();
   const id = readRequiredString(formData, "id");
   await deleteDonor(id);
   revalidateDonorRoutes();

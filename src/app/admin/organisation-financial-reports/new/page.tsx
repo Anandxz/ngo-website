@@ -7,7 +7,7 @@ export default function NewOrganisationFinancialReportPage() {
       <div className="mx-auto max-w-6xl">
         <h1 className="font-serifDisplay text-[30px] font-[900] text-[#24485d]">Add Organisation Financial Report</h1>
         <p className="mt-[5px] font-body text-[13px] font-[700] text-[#4d5d63]">
-          TODO: Protect this admin form with authentication before production.
+          Use this form to manage published website content.
         </p>
         <div className="mt-[24px]">
           <OrganisationFinancialReportForm action={createOrganisationFinancialReportAction} submitLabel="Save Financial Report" />

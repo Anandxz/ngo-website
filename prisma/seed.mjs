@@ -3,8 +3,17 @@ import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
-const adminEmail = process.env.SEED_ADMIN_EMAIL ?? "admin@example.com";
-const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? "ChangeMe123!";
+const adminEmail = process.env.SEED_ADMIN_EMAIL;
+const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+
+if (!adminEmail || !adminPassword) {
+  throw new Error("SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD must be set before running prisma db seed.");
+}
+
+if (adminPassword.length < 12) {
+  throw new Error("SEED_ADMIN_PASSWORD must be at least 12 characters long.");
+}
+
 const adminPasswordHash = await bcrypt.hash(adminPassword, 12);
 
 await prisma.adminUser.upsert({

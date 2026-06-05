@@ -67,24 +67,8 @@ export const headerNavigation: HeaderNavigationModel = {
       href: "mailto:edt@edt.org"
     }
   ],
-  topBarActions: [
-    {
-      id: "new-events",
-      label: "New Events",
-      href: "#"
-    },
-    {
-      id: "covid-response",
-      label: "COVID-19 Response",
-      href: "#"
-    },
-    {
-      id: "donate",
-      label: "Donate",
-      href: "#",
-      icon: "donate"
-    }
-  ],
+  // MVP hidden: restore top-bar actions when event and donation targets are ready.
+  topBarActions: [],
   navItems: [
     {
       id: "home",
@@ -100,10 +84,8 @@ export const headerNavigation: HeaderNavigationModel = {
         { id: "about-organisation", label: "About the Organisation", href: "/about" },
         { id: "statutory-status", label: "Statutory Status", href: "/about/statutory-status" },
         { id: "board-directors", label: "Board of Directors", href: "/about/board-of-directors" },
-        { id: "awards", label: "Awards", href: "/about/awards" },
-        { id: "core-team", label: "Core Team", href: "#", hasFlyout: true },
-        { id: "partners-donors", label: "Our Partners / Donors", href: "/about/partners" },
-        { id: "our-policy", label: "Our Policy", href: "/about/policy" }
+        // MVP hidden: restore Awards, Core Team, and Our Policy when those pages are ready.
+        { id: "partners-donors", label: "Our Partners / Donors", href: "/stakeholders/partners" }
       ]
     },
     {
@@ -127,37 +109,19 @@ export const headerNavigation: HeaderNavigationModel = {
       label: "Publications",
       href: "/publications/case-studies",
       dropdown: [
-        { id: "publications-toolkit", label: "Toolkit / IEC Materials", href: "#" },
         { id: "publications-case-study", label: "Case Study", href: "/publications/case-studies" },
-        { id: "publications-vacancies", label: "Vacancies", href: "#" },
+        // MVP hidden: restore Toolkit / IEC Materials and Vacancies when target pages are ready.
         { id: "publications-news-clips", label: "News Clips", href: "/publications/news-clips" }
       ]
     },
-    {
-      id: "reports",
-      label: "Reports",
-      href: "/reports/annual-reports",
-      dropdown: [
-        {
-          id: "reports-financial",
-          label: "Financial Reports",
-          href: "#",
-          hasFlyout: true,
-          dropdown: [
-            { id: "reports-organisation-financial-status", label: "Organisation Financial Status", href: "/reports/organisation-financial-status" },
-            { id: "reports-fcra-financial", label: "FCRA Financial Report", href: "#" }
-          ]
-        },
-        { id: "reports-annual", label: "Annual Reports", href: "/reports/annual-reports" }
-      ]
-    },
+    // MVP hidden: restore Reports when public annual and financial PDF links are real.
     {
       id: "gallery",
       label: "Gallery",
       href: "/gallery/pictures",
       dropdown: [
-        { id: "gallery-pictures", label: "Picture", href: "/gallery/pictures" },
-        { id: "gallery-videos", label: "Videos", href: "/gallery/videos" }
+        { id: "gallery-pictures", label: "Picture", href: "/gallery/pictures" }
+        // MVP hidden: restore Videos when video content is ready.
       ]
     },
     {

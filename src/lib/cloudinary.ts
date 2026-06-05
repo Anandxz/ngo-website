@@ -14,7 +14,6 @@ export interface CloudinaryUploadResult {
 }
 
 const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;
-const MAX_PDF_SIZE_BYTES = 25 * 1024 * 1024;
 
 function assertCloudinaryConfig() {
   if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
@@ -37,18 +36,6 @@ export function validateImageFile(file: File) {
   }
 }
 
-export function validatePdfFile(file: File) {
-  const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
-
-  if (!isPdf) {
-    throw new Error("Only PDF files are allowed.");
-  }
-
-  if (file.size > MAX_PDF_SIZE_BYTES) {
-    throw new Error("PDF file must be 25MB or smaller.");
-  }
-}
-
 export async function uploadImageToCloudinary(file: File, folder: string): Promise<CloudinaryUploadResult> {
   assertCloudinaryConfig();
   validateImageFile(file);
@@ -65,40 +52,6 @@ export async function uploadImageToCloudinary(file: File, folder: string): Promi
       (error, result?: UploadApiResponse) => {
         if (error || !result) {
           reject(error ?? new Error("Cloudinary image upload failed."));
-          return;
-        }
-
-        resolve({
-          secureUrl: result.secure_url,
-          publicId: result.public_id
-        });
-      }
-    );
-
-    stream.end(buffer);
-  });
-}
-
-export async function uploadPdfToCloudinary(file: File, folder: string): Promise<CloudinaryUploadResult> {
-  assertCloudinaryConfig();
-  validatePdfFile(file);
-
-  const bytes = await file.arrayBuffer();
-  const buffer = Buffer.from(bytes);
-
-  return new Promise((resolve, reject) => {
-    const stream = cloudinary.uploader.upload_stream(
-      {
-        folder,
-        resource_type: "raw",
-        use_filename: true,
-        unique_filename: true,
-        filename_override: file.name,
-        access_mode: "public"
-      },
-      (error, result?: UploadApiResponse) => {
-        if (error || !result) {
-          reject(error ?? new Error("Cloudinary PDF upload failed."));
           return;
         }
 

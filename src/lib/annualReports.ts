@@ -10,7 +10,7 @@ export interface AnnualReportFormInput {
   slug: string;
   yearLabel: string;
   pdfUrl: string;
-  pdfPublicId?: string;
+  pdfPublicId?: string | null;
   coverImageUrl?: string;
   coverImagePublicId?: string;
   order: number;

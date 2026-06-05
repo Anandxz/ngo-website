@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { createCaseStudy, deleteCaseStudy, getCaseStudyById, slugify, updateCaseStudy, type CaseStudyFormInput } from "@/lib/caseStudies";
+import { requireAdminSession } from "@/lib/adminAuth";
 import { deleteCloudinaryAsset, getOptionalFile, uploadImageToCloudinary } from "@/lib/cloudinary";
 
 function readRequiredString(formData: FormData, field: string) {
@@ -69,6 +70,7 @@ function revalidateCaseStudyRoutes(slug?: string) {
 }
 
 export async function createCaseStudyAction(formData: FormData) {
+  await requireAdminSession();
   const input = await readCaseStudyInput(formData);
   await createCaseStudy(input);
   revalidateCaseStudyRoutes(input.slug);
@@ -76,6 +78,7 @@ export async function createCaseStudyAction(formData: FormData) {
 }
 
 export async function updateCaseStudyAction(id: string, formData: FormData) {
+  await requireAdminSession();
   const existing = await getCaseStudyById(id);
   const hasNewFeaturedImage = Boolean(getOptionalFile(formData, "featuredImage"));
   const hasNewBannerImage = Boolean(getOptionalFile(formData, "bannerImage"));
@@ -92,6 +95,7 @@ export async function updateCaseStudyAction(id: string, formData: FormData) {
 }
 
 export async function deleteCaseStudyAction(formData: FormData) {
+  await requireAdminSession();
   const id = readRequiredString(formData, "id");
   const existing = await getCaseStudyById(id);
   await deleteCaseStudy(id);

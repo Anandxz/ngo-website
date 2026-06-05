@@ -31,7 +31,7 @@ export default async function AdminDonorsPage({ searchParams }: AdminDonorsPageP
           <div>
             <h1 className="font-serifDisplay text-[30px] font-[900] text-[#24485d]">Donors</h1>
             <p className="mt-[5px] font-body text-[13px] font-[700] text-[#4d5d63]">
-              TODO: Add admin authentication before production.
+              Manage published content for this section.
             </p>
           </div>
           <Link href="/admin/donors/new" className="rounded-[4px] bg-[#4d8783] px-[18px] py-[10px] font-serifDisplay text-[14px] font-[900] text-white">

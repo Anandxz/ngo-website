@@ -1,17 +1,9 @@
 import Image from "next/image";
 import { SectionHeader } from "@/components/SectionHeader";
 
-interface SdgTile {
-  id: string;
-  label: string;
-  colorClassName: string;
-  mark: string;
-}
-
 interface ThematicRow {
   id: string;
   title: string;
-  icons: SdgTile[];
 }
 
 interface ValueCard {
@@ -33,55 +25,31 @@ interface ThematicFocusSectionProps {
 const thematicRows: ThematicRow[] = [
   {
     id: "child-protection",
-    title: "Child Protection Care and Development",
-    icons: [
-      { id: "sdg-10", label: "10", colorClassName: "bg-[#dd1367]", mark: "=" },
-      { id: "sdg-3", label: "3", colorClassName: "bg-[#4c9f38]", mark: "Life" },
-      { id: "sdg-16", label: "16", colorClassName: "bg-[#00689d]", mark: "Peace" },
-      { id: "sdg-2", label: "2", colorClassName: "bg-[#dda63a]", mark: "Food" },
-      { id: "sdg-4", label: "4", colorClassName: "bg-[#c5192d]", mark: "Book" }
-    ]
+    title: "Child Protection Care and Development"
   },
   {
     id: "livelihood",
-    title: "Livelihood Protection and Enhancement",
-    icons: [
-      { id: "sdg-8", label: "8", colorClassName: "bg-[#a21942]", mark: "Work" },
-      { id: "sdg-1", label: "1", colorClassName: "bg-[#e5243b]", mark: "People" },
-      { id: "sdg-2b", label: "2", colorClassName: "bg-[#dda63a]", mark: "Food" }
-    ]
+    title: "Livelihood Protection and Enhancement"
   },
   {
     id: "adolescent",
-    title: "Adolescent Issues and their Fullness of Life",
-    icons: [
-      { id: "sdg-10b", label: "10", colorClassName: "bg-[#dd1367]", mark: "=" },
-      { id: "sdg-3b", label: "3", colorClassName: "bg-[#4c9f38]", mark: "Life" },
-      { id: "sdg-5", label: "5", colorClassName: "bg-[#ff3a21]", mark: "Gender" }
-    ]
+    title: "Adolescent Issues and their Fullness of Life"
   },
   {
     id: "drr-nrm",
-    title: "Disaster Risk Reduction and NRM",
-    icons: [
-      { id: "sdg-12", label: "12", colorClassName: "bg-[#bf8b2e]", mark: "Loop" },
-      { id: "sdg-7", label: "7", colorClassName: "bg-[#fcc30b]", mark: "Sun" }
-    ]
+    title: "Disaster Risk Reduction and NRM"
   },
   {
     id: "wash",
-    title: "Water Sanitation and Hygiene",
-    icons: [{ id: "sdg-6", label: "6", colorClassName: "bg-[#26bde2]", mark: "Water" }]
+    title: "Water Sanitation and Hygiene"
   },
   {
     id: "education",
-    title: "Quality Education",
-    icons: [{ id: "sdg-4b", label: "4", colorClassName: "bg-[#c5192d]", mark: "Book" }]
+    title: "Quality Education"
   },
   {
     id: "health-nutrition",
-    title: "Health & Nutrition",
-    icons: [{ id: "sdg-3c", label: "3", colorClassName: "bg-[#4c9f38]", mark: "Life" }]
+    title: "Health & Nutrition"
   }
 ];
 
@@ -114,24 +82,6 @@ const valueCards: ValueCard[] = [
     accentFillClassName: "bg-[#df7d31]"
   }
 ];
-
-function SdgIconGroup({ icons }: { icons: SdgTile[] }) {
-  return (
-    <div className="flex min-h-[43px] flex-wrap items-center justify-end gap-[3px]">
-      {icons.map((icon) => (
-        <div
-          key={icon.id}
-          className={`flex h-[39px] w-[39px] flex-col justify-between rounded-[8px] p-[4px] text-white shadow-[0_10px_22px_rgba(0,0,0,0.22)] ${icon.colorClassName}`}
-        >
-          <span className="font-body text-[10px] font-[900] leading-none">{icon.label}</span>
-          <span className="line-clamp-2 text-center font-body text-[6px] font-[900] uppercase leading-[0.95] tracking-[-0.02em]">
-            {icon.mark}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 function CardIcon({ card, iconSrc }: { card: ValueCard; iconSrc: string }) {
   const shouldUseFallbackArt = !iconSrc || iconSrc.startsWith("/images/");
@@ -205,11 +155,10 @@ export function ThematicFocusSection({
               key={row.id}
               className="group min-h-[178px] rounded-[28px] border border-white/12 bg-white/[0.08] p-[20px] shadow-[0_22px_58px_rgba(0,0,0,0.18)] backdrop-blur-md transition duration-300 hover:-translate-y-[5px] hover:bg-white/[0.12]"
             >
-              <div className="flex items-start justify-between gap-[18px]">
+              <div className="flex items-start">
                 <span className="font-serifDisplay text-[44px] font-[800] leading-none text-white/18">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <SdgIconGroup icons={row.icons} />
               </div>
               <h3 className="mt-[18px] font-serifDisplay text-[21px] font-[800] leading-[1.25] text-white">
                 {row.title}

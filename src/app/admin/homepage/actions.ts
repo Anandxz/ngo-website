@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
+import { requireAdminSession } from "@/lib/adminAuth";
 import { deleteCloudinaryAsset, getOptionalFile, uploadImageToCloudinary } from "@/lib/cloudinary";
 import {
   getHomepageHeroSlideById,
@@ -108,10 +109,12 @@ function revalidateHomepageRoutes() {
 }
 
 export async function createHomepageHeroSlideAction(_formData: FormData) {
+  await requireAdminSession();
   throw new Error("Homepage hero slides are fixed slots. Edit one of the existing 5 slots instead.");
 }
 
 export async function updateHomepageHeroSlideAction(id: string, formData: FormData) {
+  await requireAdminSession();
   const existing = await getHomepageHeroSlideById(id);
   if (!existing) {
     throw new Error("Homepage hero slide not found.");
@@ -126,6 +129,7 @@ export async function updateHomepageHeroSlideAction(id: string, formData: FormDa
 }
 
 export async function deleteHomepageHeroSlideAction(formData: FormData) {
+  await requireAdminSession();
   const id = readRequiredString(formData, "id");
   const existing = await getHomepageHeroSlideById(id);
 
@@ -148,6 +152,7 @@ export async function deleteHomepageHeroSlideAction(formData: FormData) {
 }
 
 export async function updateHomepageMediaAction(id: string, formData: FormData) {
+  await requireAdminSession();
   const existing = await getHomepageMediaById(id);
   if (!existing) {
     throw new Error("Homepage media slot not found.");
